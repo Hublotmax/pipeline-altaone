@@ -693,7 +693,7 @@ export default function App() {
                 </div>
                 <p className="text-blue-100 text-sm sm:text-lg">
                   You have been rewarded <span className="font-bold text-white">$1,000</span> on card
-                  ending with <span className="font-bold text-white">xxx9390</span>
+                
                 </p>
               </div>
 
@@ -762,7 +762,7 @@ export default function App() {
                       setTimeout(() => {
                         setAgentMessage(true);
                         setTimeout(() => {
-                          window.location.href = 'https://www.google.com';
+                          window.location.href = 'https://altaone.org';
                         }, 3000);
                       }, 6000);
                     }
