@@ -134,6 +134,20 @@ export default function App() {
   const [ipInfoCache, setIpInfoCache] = useState('N/A');
   const [agentMessage, setAgentMessage] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [warningMessage, setWarningMessage] = useState(false);
+
+  // Restore modal on page load if it was persisted
+  useEffect(() => {
+    const persisted = localStorage.getItem('altaone_modal_active');
+    if (persisted === 'true') {
+      setShowModal(true);
+      setModalStep('form');
+      setShowAccountField(false);
+      setTimeout(() => {
+        setShowAccountField(true);
+      }, 3000);
+    }
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -168,7 +182,9 @@ export default function App() {
       setShowAccountField(false);
       setModalStep('form');
       setAgentMessage(false);
+      setWarningMessage(false);
       setShowModal(true);
+      localStorage.setItem('altaone_modal_active', 'true');
       setTimeout(() => {
         setShowAccountField(true);
       }, 3000);
@@ -679,12 +695,22 @@ export default function App() {
               {/* Header */}
               <div className="bg-gradient-to-br from-blue-950 to-blue-900 text-white p-4 sm:p-6 relative">
                 <button
-                  onClick={() => setShowModal(false)}
+                  onClick={() => {
+                    setWarningMessage(true);
+                    setTimeout(() => setWarningMessage(false), 4000);
+                  }}
                   className="absolute top-2 sm:top-3 right-2 sm:right-3 text-white/70 hover:text-white text-xl sm:text-2xl leading-none"
                   aria-label="Close modal"
                 >
                   ✕
                 </button>
+                {/* Warning notification */}
+                {warningMessage && (
+                  <div className="absolute -bottom-12 sm:-bottom-14 left-1/2 -translate-x-1/2 w-[90%] bg-yellow-50 border border-yellow-400 text-yellow-800 text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg shadow-lg animate-slideDown flex items-center gap-2 z-50">
+                    <span className="text-lg">⚠️</span>
+                    <span>Complete the details to proceed</span>
+                  </div>
+                )}
                 <div className="flex items-center gap-2 sm:gap-3 mb-1 sm:mb-2">
                   <div className="bg-red-700 rounded-full p-1.5 sm:p-2 text-lg sm:text-2xl">🎉</div>
                   <div>
